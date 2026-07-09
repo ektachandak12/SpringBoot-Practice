@@ -1,0 +1,26 @@
+package com.demo.Thymeleaf_Project.service;
+
+import com.demo.Thymeleaf_Project.entities.User;
+import com.demo.Thymeleaf_Project.repository.UserRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+@Service
+public class UserServiceImpl implements UserService {
+
+    @Autowired
+    private UserRepository userRepository;
+
+    @Override
+    public boolean registerUser(User user) {
+
+        try {
+            userRepository.save(user);
+            return true;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return false;
+        }
+
+    }
+}

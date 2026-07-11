@@ -2,6 +2,8 @@ package com.demo.Thymeleaf_Project.controller;
 
 import com.demo.Thymeleaf_Project.entities.User;
 import com.demo.Thymeleaf_Project.service.UserService;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -40,5 +42,42 @@ public class MyController {
         }
         return "register";
     }
+
+    @GetMapping("/loginPage")
+    public String openLoginPage(Model model){
+
+        model.addAttribute("user",new User());
+        return "login";
+    }
+
+    @PostMapping("/loginForm")
+    public String submitLoginPage(@ModelAttribute("user") User user, Model model){
+
+        User validUser = userService.loginUser(user.getEmail(), user.getPassword());
+
+        if(validUser!=null){
+
+            model.addAttribute("modelName", validUser.getName());
+            return "profile";
+        }else{
+
+            model.addAttribute("errorMsg", "Invalid username or password");
+            return "login";
+        }
+    }
+
+    @GetMapping("/logout")
+    public String logout(HttpServletRequest request){
+
+        HttpSession session =  request.getSession(false);
+
+        if(session!=null){
+            session.invalidate();
+        }
+
+        return "redirect:/loginPage";
+    }
+
+
 
 }
